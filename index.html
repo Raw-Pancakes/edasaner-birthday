@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Eda!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Nunito', sans-serif;
+      position: relative;
+      padding: 40px 20px;
+    }
+
+    .layout {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    canvas#confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 48px 40px;
+      min-width: 420px;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      animation: floatIn 0.8s ease-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cake {
+      font-size: 72px;
+      margin-bottom: 16px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .greeting {
+      font-family: 'Fredoka One', cursive;
+      font-size: 42px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #fda085 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 52px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #f093fb, #f5576c, #fda085);
+      border-radius: 2px;
+      margin: 0 auto 28px;
+    }
+
+    .gift-label {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #999;
+      margin-bottom: 16px;
+    }
+
+    .gift-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+    }
+
+    .gift-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+    }
+
+    .gift-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .gift-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .sparkles {
+      position: fixed;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: sparkle 3s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .domain-gift {
+      margin-top: 28px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+      border-radius: 16px;
+      border: 2px dashed rgba(102, 126, 234, 0.3);
+    }
+
+    .domain-icon {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .domain-gift p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .domain-gift strong {
+      color: #764ba2;
+    }
+
+    .photo-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 220px;
+      flex-shrink: 0;
+      animation: floatIn 0.8s ease-out 0.3s both;
+    }
+
+    .photo-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: transparent;
+      padding: 0;
+      line-height: 0;
+    }
+
+    .photo-wrapper:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .photo-wrapper img { height: 200px; }
+
+    @media (max-width: 1024px) {
+      .layout {
+        flex-direction: column;
+      }
+      .photo-column {
+        flex-direction: row;
+        max-width: 480px;
+        width: 90%;
+        flex-shrink: unset;
+      }
+      .photo-wrapper img { height: 150px; }
+      .card { min-width: unset; width: 90%; max-width: 480px; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 30px 0; }
+      .card { padding: 32px 20px; }
+      .greeting { font-size: 28px; }
+      .name { font-size: 36px; }
+      .cake { font-size: 48px; }
+      .message { font-size: 15px; margin-bottom: 24px; }
+      .gift-btn { font-size: 15px; padding: 14px 24px; }
+      .domain-gift { padding: 16px 18px; margin-top: 20px; }
+      .domain-gift p { font-size: 14px; }
+      .photo-column { gap: 10px; }
+      .photo-wrapper img { height: 110px; }
+      .popup { padding: 32px 24px; }
+      .popup-photo { width: 160px; height: 160px; }
+      .popup-title { font-size: 28px; }
+      .popup-name { font-size: 36px; }
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s ease-out;
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .popup {
+      background: white;
+      border-radius: 28px;
+      padding: 40px 36px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+      animation: popIn 0.5s ease-out 0.2s both;
+    }
+
+    .popup-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      margin-bottom: 24px;
+      border: 4px solid #f093fb;
+      box-shadow: 0 8px 24px rgba(240, 147, 251, 0.3);
+    }
+
+    .popup-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 36px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #fda085 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .popup-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 44px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 24px;
+    }
+
+    .popup-close {
+      padding: 12px 36px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .popup-close:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.5);
+    }
+
+    .popup-overlay.hiding {
+      animation: fadeOut 0.3s ease-in forwards;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="popup-overlay" id="popup">
+    <div class="popup">
+      <img src="photos/IMG_4495.png" alt="Eda" class="popup-photo">
+      <div class="popup-title">Happy Birthday</div>
+      <div class="popup-name">EDA!</div>
+      <button class="popup-close" onclick="closePopup()">Let's Celebrate</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="photo-column left">
+      <div class="photo-wrapper"><img src="photos/IMG_4489.png" alt="Memory 1"></div>
+      <div class="photo-wrapper"><img src="photos/IMG_4490.PNG" alt="Memory 2"></div>
+      <div class="photo-wrapper"><img src="photos/IMG_4491.png" alt="Memory 3"></div>
+    </div>
+
+    <div class="card">
+      <div class="cake">🎂</div>
+      <div class="greeting">Happy Birthday</div>
+      <div class="name">Eda!</div>
+      <div class="divider"></div>
+      <p class="message">
+        Wishing you the most amazing birthday filled with joy, laughter, and wonderful surprises!
+      </p>
+      <div class="gift-label">Your Gifts</div>
+      <a href="https://claude.ai/gift/redeem?code=4769d6f4-b81e-44e2-9a65-1eb26adc7556" class="gift-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z" fill="white"/></svg>
+        Claim Your Claude Subscription
+      </a>
+      <div class="domain-gift">
+        <span class="domain-icon">🌐</span>
+        <p>Oh, and one more thing — <strong>edasaner.com</strong> is yours now! This website, this domain, all yours.</p>
+      </div>
+    </div>
+
+    <div class="photo-column right">
+      <div class="photo-wrapper"><img src="photos/IMG_4492.jpeg" alt="Memory 4"></div>
+      <div class="photo-wrapper"><img src="photos/IMG_4493.jpeg" alt="Memory 5"></div>
+      <div class="photo-wrapper"><img src="photos/IMG_8615.PNG" alt="Memory 6"></div>
+    </div>
+  </div>
+
+  <script>
+    function closePopup() {
+      // Burst of confetti from center
+      for (let i = 0; i < 150; i++) {
+        const p = new Piece();
+        p.x = W / 2;
+        p.y = H / 2;
+        p.vx = (Math.random() - 0.5) * 20;
+        p.vy = (Math.random() - 0.5) * 20 - 5;
+        p.w = Math.random() * 14 + 6;
+        p.h = Math.random() * 8 + 4;
+        p.opacity = 1;
+        confetti.push(p);
+      }
+
+      const popup = document.getElementById('popup');
+      popup.classList.add('hiding');
+      setTimeout(() => popup.remove(), 300);
+    }
+
+    // Confetti animation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const colors = ['#f093fb', '#f5576c', '#fda085', '#667eea', '#764ba2', '#ffd700', '#43e97b', '#38f9d7'];
+    const confetti = [];
+
+    class Piece {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * -H;
+      }
+      reset() {
+        this.x = Math.random() * W;
+        this.y = -20;
+        this.w = Math.random() * 10 + 5;
+        this.h = Math.random() * 6 + 3;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.vx = (Math.random() - 0.5) * 2;
+        this.vy = Math.random() * 3 + 2;
+        this.angle = Math.random() * 360;
+        this.va = (Math.random() - 0.5) * 8;
+        this.opacity = Math.random() * 0.5 + 0.5;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.angle += this.va;
+        if (this.y > H + 20) this.reset();
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.angle * Math.PI) / 180);
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 80; i++) confetti.push(new Piece());
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      confetti.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Floating sparkles
+    for (let i = 0; i < 20; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = Math.random() * 100 + '%';
+      sparkle.style.top = Math.random() * 100 + '%';
+      sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+      sparkle.style.animationDelay = Math.random() * 3 + 's';
+      sparkle.style.width = sparkle.style.height = Math.random() * 4 + 3 + 'px';
+      document.body.appendChild(sparkle);
+    }
+  </script>
+</body>
+</html>
